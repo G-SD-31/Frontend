@@ -2,7 +2,8 @@
 @plugin "daisyui" {
   themes:
     halloween --default,
-    cyberpunk;
+    cyberpunk,
+    sunset;
 }
 
 /* a.active {

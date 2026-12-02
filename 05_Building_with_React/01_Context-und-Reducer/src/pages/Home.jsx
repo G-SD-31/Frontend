@@ -1,7 +1,6 @@
 import { DestinationCard } from '../components';
 
 const Home = ({ destinations }) => {
-
   const handleSearch = (e) => {
     e.preventDefault();
   };
