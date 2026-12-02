@@ -14,6 +14,7 @@ const MainLayout = () => {
 
   return (
     <div className='flex flex-col min-h-screen'>
+      {/* Nur NavBar und main liegen im Provider und können useTheme() nutzen – der Footer nicht. */}
       <ThemeContextProvider>
         <NavBar />
         <main className='container mx-auto px-4 py-8 mb-auto'>

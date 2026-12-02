@@ -2,6 +2,8 @@ import { useBooking } from '../../contexts/BookingContext.jsx';
 import { useTheme } from '../../contexts/ThemeContext.jsx';
 
 const NavBar = () => {
+  // Die NavBar ändert das Theme (setTheme), die DestinationCards lesen es –
+  // beide teilen sich denselben State über den Context.
   const { setTheme } = useTheme();
   const { bookingCount } = useBooking();
 

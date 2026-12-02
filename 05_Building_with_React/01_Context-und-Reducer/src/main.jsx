@@ -7,6 +7,8 @@ import BookingContextProvider from './contexts/BookingContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    {/* Provider ganz außen: Die ganze App kann per useBooking() auf die Buchungen zugreifen. */}
+    {/* Der ThemeContextProvider sitzt stattdessen in MainLayout – Provider können auf jeder Ebene stehen. */}
     <BookingContextProvider>
       {/* <ThemeContextProvider> */}
       <App />

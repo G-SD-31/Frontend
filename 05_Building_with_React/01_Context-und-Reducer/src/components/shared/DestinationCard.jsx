@@ -2,6 +2,7 @@ import { useBooking } from '../../contexts/BookingContext.jsx';
 import { useTheme } from '../../contexts/ThemeContext.jsx';
 
 const DestinationCard = ({ title, image, text, slug }) => {
+  // Daten direkt aus den Contexts holen – keine Props von Home oder MainLayout nötig.
   const { theme } = useTheme();
   const { addDestination, removeDestination, bookingDestinations } = useBooking();
 
