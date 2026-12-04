@@ -1,8 +1,8 @@
-import { useNavigate } from 'react-router';
-import { useAuth } from '../context/AuthContext';
+import { useNavigate, Navigate } from 'react-router';
+import { useAuth } from '@/context/AuthContext';
 
 const SignIn = () => {
-  const { signIn } = useAuth();
+  const { user, signIn } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
@@ -10,6 +10,10 @@ const SignIn = () => {
     signIn();
     navigate('/');
   };
+
+  if (user) {
+    return <Navigate to='/' />;
+  }
 
   return (
     <div className='card w-96 bg-base-100 shadow-xl mx-auto mt-10'>

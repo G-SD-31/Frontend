@@ -1,28 +1,22 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
-import NavBar from './components/NavBar';
-import Footer from './components/Footer';
-import Home from './components/Home';
-import Contact from './components/Contact';
-import SignIn from './components/SignIn';
-import CreateRecipe from './components/CreateRecipe';
-import RecipeDetails from './components/RecipeDetails';
-import NotFound from './components/NotFound';
+import { Home, CreateRecipe, SignIn, NotFound, RecipeDetails } from '@/pages';
+import { MainLayout, ProtectedLayout } from '@/layouts';
 
 const App = () => {
   return (
     <BrowserRouter>
       <div className='flex flex-col min-h-screen'>
-        <NavBar />
-        <main className='flex-1'>
-          <Routes>
-            <Route path='/' element={<Home />} />
+        <Routes>
+          <Route path='/' element={<MainLayout />}>
+            <Route index element={<Home />} />
             <Route path='/login' element={<SignIn />} />
-            <Route path='/create' element={<CreateRecipe />} />
+            <Route path='/create' element={<ProtectedLayout />}>
+              <Route index element={<CreateRecipe />} />
+            </Route>
             <Route path='/recipes/:id' element={<RecipeDetails />} />
             <Route path='*' element={<NotFound />} />
-          </Routes>
-        </main>
-        <Footer />
+          </Route>
+        </Routes>
       </div>
     </BrowserRouter>
   );

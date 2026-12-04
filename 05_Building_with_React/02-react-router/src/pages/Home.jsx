@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import RecipeCard from './RecipeCard';
-import { useAuth } from '../context/AuthContext';
+import RecipeCard from '@/components/RecipeCard';
+import { useAuth } from '@/context/AuthContext';
 
 const Home = () => {
   const { user } = useAuth();
